@@ -1,0 +1,97 @@
+=== PHASE 02: CPU OPTIMISATION ===
+Kernel version: 7.3.4-gentoo
++ /home/lillie/Kernels/kittybox/build/scripts/config --file /tmp/tmp.x3kipzPNpO/after.config --set-str LOCALVERSION -kittybox --disable LOCALVERSION_AUTO --enable X86_NATIVE_CPU --disable MAXSMP --set-val NR_CPUS 16 --enable SMP --enable SCHED_SMT --enable SCHED_MC --disable NUMA --disable NUMA_BALANCING --disable HZ_100 --disable HZ_250 --disable HZ_300 --enable HZ_1000 --disable PREEMPT_LAZY --enable PREEMPT --enable PREEMPT_DYNAMIC --enable HIGH_RES_TIMERS --enable X86_AMD_PSTATE --enable IA32_EMULATION
++ KCONFIG_CONFIG=/tmp/tmp.x3kipzPNpO/after.config
++ make -C /home/lillie/Kernels/kittybox/build olddefconfig
+make: Entering directory '/home/lillie/Kernels/kittybox/build'
+#
+# configuration written to /tmp/tmp.x3kipzPNpO/after.config
+#
+make: Leaving directory '/home/lillie/Kernels/kittybox/build'
++ set +x
+
+=== VALIDATING CPU CONFIGURATION ===
+CONFIG_X86_NATIVE_CPU=y
+CONFIG_SMP=y
+CONFIG_SCHED_SMT=y
+CONFIG_SCHED_MC=y
+CONFIG_PREEMPT=y
+CONFIG_PREEMPT_DYNAMIC=y
+CONFIG_HIGH_RES_TIMERS=y
+CONFIG_X86_AMD_PSTATE=y
+CONFIG_IA32_EMULATION=y
+CONFIG_NR_CPUS=16
+CONFIG_HZ=1000
+MAXSMP disabled
+NUMA disabled
+NUMA_BALANCING disabled
+
+=== CHECKING ESSENTIAL FEATURES ===
+DRM_AMDGPU preserved: m
+KVM_AMD preserved: m
+AMD_IOMMU preserved: y
+MT7921E preserved: m
+R8169 preserved: m
+BLK_DEV_NVME preserved: y
+EXT4_FS preserved: y
+EFI preserved: y
+MODULES preserved: y
+CGROUPS preserved: y
+NAMESPACES preserved: y
+SECCOMP preserved: y
+SWAP preserved: y
+ZRAM preserved: m
+SUSPEND preserved: y
+
+=== BEFORE ===
+Built-in: 3088
+Modules:  4863
+
+=== AFTER ===
+Built-in: 3068
+Modules:  4860
+
+=== CONFIGURATION DIFF ===
+-ACPI_HMAT y
+-ACPI_NUMA y
+-ACPI_TABLE_LIB y
+-AMD_NUMA y
+-CMA_SIZE_PERNUMA y
+-CPUMASK_OFFSTACK y
+-CXL_ACPI m
+-DEV_DAX_HMEM m
+-DEV_DAX_HMEM_DEVICES y
+-DMA_NUMA_CMA y
+-EFI_SOFT_RESERVE y
+-FUTEX_MPOL y
+-HMEM_REPORTING y
+-NODES_SHIFT 10
+-NUMA_BALANCING y
+-NUMA_BALANCING_DEFAULT_ENABLED y
+-NUMA_EMU n
+-NUMA_KEEP_MEMINFO y
+-NUMA_MEMBLKS y
+-NUMA_MIGRATION y
+-USE_PERCPU_NUMA_NODE_ID y
+-UV_MMTIMER m
+-UV_SYSFS n
+-X86_64_ACPI_NUMA y
+-X86_NUMACHIP y
+-X86_UV y
+ HZ 300 -> 1000
+ HZ_1000 n -> y
+ HZ_300 y -> n
+ LOCALVERSION "-gentoo-dist-bin" -> "-kittybox"
+ MAXSMP y -> n
+ NR_CPUS 8192 -> 16
+ NR_CPUS_DEFAULT 8192 -> 64
+ NR_CPUS_RANGE_BEGIN 8192 -> 2
+ NR_CPUS_RANGE_END 8192 -> 512
+ NUMA y -> n
+ PREEMPT n -> y
+ PREEMPT_LAZY y -> n
+ X86_NATIVE_CPU n -> y
++ARCH_SUPPORTS_KMAP_LOCAL_FORCE_MAP y
++DEBUG_KMAP_LOCAL_FORCE_MAP n
+
+Phase 02 validation passed.
